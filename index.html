@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b25">
+<title>ECO QUEST — Екологічна місія: врятуй планету!</title>
+<style>
+:root{
+ --bg:#0b1d19;--panel:#142e27;--panel2:#1b3b31;--line:#315448;
+ --green:#8ee3a1;--lime:#c4f17b;--mint:#b9f4df;--text:#f1f8f2;
+ --muted:#b4c9bd;--gold:#ffd477;--red:#ff9a91;--shadow:0 18px 50px #0005;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 20% 0%,#1b4939 0,transparent 36%),linear-gradient(145deg,#091914,#10251f 60%,#0b1c18);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.app{max-width:1440px;margin:auto;padding:16px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;background:#102820dd;border:1px solid var(--line);border-radius:22px;position:sticky;top:8px;z-index:30;backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:11px;min-width:190px}
+.logo{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#c5f17c,#4cba81);font-size:25px;box-shadow:0 7px 22px #83df9c44}
+.brand strong{display:block;font-size:18px;letter-spacing:1.4px}
+.brand small{color:var(--muted);font-size:11px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
+.nav-group{position:relative}
+.nav button,.nav-trigger,.mobile-nav button{border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:12px;font-size:13px;font-weight:650;display:inline-flex;align-items:center;gap:5px;transition:.18s}
+.nav button:hover,.nav button.active,.nav-trigger:hover,.nav-trigger.has-active,.mobile-nav button.active{background:#2a5142;color:var(--lime)}
+.dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:195px;background:#122c24;border:1px solid #3c6654;border-radius:16px;padding:6px;box-shadow:var(--shadow);z-index:40;flex-direction:column;gap:3px}
+.nav-group.open .dropdown-menu{display:flex}
+.dropdown-menu button{width:100%;justify-content:flex-start;padding:9px 12px;font-size:13px}
+.stats{display:flex;gap:8px;align-items:center}
+.stat{background:#1b3b31;border:1px solid #315849;border-radius:13px;padding:8px 11px;white-space:nowrap;font-size:12px}
+.stat b{color:var(--lime);font-size:15px}
+.sound-btn{background:#1b3b31;border:1px solid #315849;color:var(--mint);border-radius:13px;padding:8px 10px;font-size:14px;line-height:1;transition:.18s}
+.sound-btn:hover{border-color:var(--lime);color:var(--lime)}
+.sound-btn.muted{opacity:.55}
+.demo-pill{display:none;background:#3a3216;border:1px solid #ffd47788;color:var(--gold);border-radius:12px;padding:6px 10px;font-size:11px;font-weight:700}
+.demo-pill.active{display:inline-block}
+.menu-toggle{display:none}
+main{padding:22px 2px 70px}
+.page{display:none;animation:fade .28s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;padding:36px 34px;border:1px solid #3d6a54;border-radius:30px;background:linear-gradient(120deg,#1b4837dd,#15362fdd 58%,#234b3c);overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-110px;top:-170px;background:#b7ed7b12;border:1px solid #b7ed7b20}
+.eyebrow{color:var(--lime);font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:800}
+h1{font-size:clamp(34px,5vw,62px);line-height:1.02;margin:13px 0 17px;letter-spacing:-1.8px}
+h1 span{color:var(--lime)}
+.lead{font-size:17px;color:#d2e5d8;line-height:1.65;max-width:660px}
+
+.name-start-box{margin-top:20px;padding:16px 18px;border-radius:20px;background:#0e251e99;border:1px solid #49755f;max-width:540px;position:relative;z-index:2;backdrop-filter:blur(8px)}
+.name-start-box label{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--lime)}
+.name-start-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.name-start-row input{flex:1 1 210px;background:#091914;border:1px solid #53806a;border-radius:13px;padding:11px 14px;color:var(--text)}
+.name-start-row input:focus{border-color:var(--lime);box-shadow:0 0 0 3px #c4f17b22}
+.name-error{margin-top:8px;font-size:12px;color:var(--red);font-weight:600;min-height:16px}
+.player-greeting{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:5px 11px;border-radius:999px;background:#234939;border:1px solid #55856c;color:var(--mint);font-size:12px;font-weight:700}
+
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:2}
+.btn{border:0;border-radius:14px;padding:12px 17px;font-weight:800;background:linear-gradient(135deg,var(--lime),var(--green));color:#143126;box-shadow:0 8px 20px #9be4a52b;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn.secondary{background:#254b3d;color:var(--text);border:1px solid #4b725f;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--mint);border:1px solid #507565;box-shadow:none}
+.btn.danger{background:#472222;color:#ffb4ad;border:1px solid #7c3b3b;box-shadow:none}
+.btn.small{padding:8px 11px;font-size:12px;border-radius:10px}
+.hero-art{min-height:280px;display:grid;place-items:center;position:relative;z-index:1}
+.planet{width:min(290px,70vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:150px;background:radial-gradient(circle at 32% 25%,#e2ffb6,#8edc91 35%,#258d73 68%,#165247);box-shadow:inset -24px -24px 45px #063b3c88,0 0 0 18px #a7e9a310,0 0 70px #8ee3a144;position:relative;transition:.5s}
+.planet.blooming{box-shadow:inset -20px -20px 40px #063b3c66,0 0 0 22px #c4f17b24,0 0 90px #c4f17b77}
+.planet:before,.planet:after{content:"";position:absolute;border-radius:50%;border:1px solid #d4ffb65c;inset:-22px;transform:rotate(-22deg) scaleY(.35)}
+.planet:after{inset:-39px;transform:rotate(35deg) scaleY(.25)}
+.mascot{position:absolute;bottom:5px;right:5%;font-size:70px;filter:drop-shadow(0 8px 8px #0006);animation:bob 3s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-9px)}}
+@keyframes driftCard{
+ 0%,100%{transform:translate(0,0) rotate(-1.5deg)}
+ 50%{transform:translate(6px,-6px) rotate(1.5deg)}
+}
+@keyframes floatWater{
+ 0%,100%{transform:translateY(0) scale(1)}
+ 50%{transform:translateY(-5px) scale(1.03)}
+}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:30px 2px 15px}
+.section-head h2{font-size:25px;margin:0}
+.section-head p{color:var(--muted);margin:6px 0 0;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{background:linear-gradient(145deg,#18382e,#122a23);border:1px solid var(--line);border-radius:21px;padding:19px;box-shadow:0 9px 25px #0002}
+.card h3{margin:8px 0;font-size:18px}
+.card p{color:var(--muted);font-size:13px;line-height:1.55}
+.card-icon{font-size:34px}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tag{font-size:10px;color:var(--lime);border:1px solid #557c60;border-radius:30px;padding:5px 9px;text-transform:uppercase;letter-spacing:.7px;display:inline-block}
+.progress-wrap{height:10px;border-radius:20px;background:#0a1b16;overflow:hidden;border:1px solid #315447}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#5bc88b,#d1f27c);border-radius:20px;transition:width .5s}
+.mini-stat{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:8px 0}
+.page-title{font-size:34px;margin:6px 0 8px}
+.page-intro{color:var(--muted);line-height:1.6;max-width:850px;margin:0 0 23px}
+.map-layout{display:grid;grid-template-columns:1.5fr .7fr;gap:17px}
+.map-board{min-height:570px;border-radius:25px;border:1px solid #47715b;position:relative;overflow:hidden;transition:background .6s,border-color .6s;background:
+ radial-gradient(ellipse at 20% 20%,#8dcf6b45 0 12%,transparent 13%),
+ radial-gradient(ellipse at 75% 30%,#5ebd9a50 0 17%,transparent 18%),
+ radial-gradient(ellipse at 48% 78%,#b1d56b3d 0 18%,transparent 19%),
+ linear-gradient(145deg,#275d47,#164b47 55%,#285b42)}
+.map-board.restored-1{background:
+ radial-gradient(ellipse at 20% 20%,#a9f27a66 0 15%,transparent 16%),
+ radial-gradient(ellipse at 75% 30%,#5ebd9a50 0 17%,transparent 18%),
+ radial-gradient(ellipse at 48% 78%,#b1d56b3d 0 18%,transparent 19%),
+ linear-gradient(145deg,#2d6e50,#18554d 55%,#2c6848)}
+.map-board.restored-3{background:
+ radial-gradient(ellipse at 20% 20%,#b6f88677 0 16%,transparent 17%),
+ radial-gradient(ellipse at 75% 30%,#7be6c466 0 20%,transparent 21%),
+ radial-gradient(ellipse at 48% 78%,#d0f07c55 0 21%,transparent 22%),
+ linear-gradient(145deg,#33805a,#1c685c 55%,#347a52)}
+.map-board.restored-5{border-color:var(--lime);box-shadow:0 0 35px #9ee89933;background:
+ radial-gradient(ellipse at 20% 20%,#c8ff9688 0 18%,transparent 19%),
+ radial-gradient(ellipse at 75% 30%,#8ef5d477 0 22%,transparent 23%),
+ radial-gradient(ellipse at 48% 78%,#e2ff8f66 0 23%,transparent 24%),
+ linear-gradient(145deg,#3b9365,#207a6a 55%,#3d8e5e)}
+.map-board:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#d9f5bd55 1px,transparent 1px);background-size:26px 26px;opacity:.28}
+.map-path{position:absolute;inset:8%;border:3px dashed #d8edaa75;border-radius:47% 53% 42% 58%;transform:rotate(-12deg)}
+.location{position:absolute;z-index:2;width:132px;text-align:center;border:1px solid #b6e8a7aa;background:#102c25ef;color:white;border-radius:17px;padding:10px 7px;box-shadow:0 9px 20px #0019;transition:.25s}
+.location:hover{transform:translateY(-4px) scale(1.03)}
+.location .emoji{font-size:30px;display:block;transition:.3s}
+.location b{display:block;font-size:12px;margin:3px 0}
+.location small{font-size:10px;color:#c2ddc8}
+.location.locked{filter:grayscale(1);opacity:.55}
+.location.done{border-color:var(--lime);background:linear-gradient(145deg,#1d4e38,#143a2c);box-shadow:0 0 0 3px #c4f17b44,0 12px 26px #0005}
+.location.done small{color:var(--lime);font-weight:700}
+.loc1{top:9%;left:9%}.loc2{top:38%;left:39%}.loc3{top:10%;right:8%}.loc4{bottom:10%;left:13%}.loc5{bottom:11%;right:10%}
+.map-aside{display:flex;flex-direction:column;gap:13px}
+.map-aside .card{height:100%}
+.location-detail{min-height:185px}
+.badge-list{display:flex;gap:7px;flex-wrap:wrap}
+.badge-chip{background:#244a3a;border:1px solid #4b705a;border-radius:10px;padding:8px 10px;font-size:12px}
+.lesson-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lesson{cursor:pointer;transition:.2s}
+.lesson:hover{transform:translateY(-3px);border-color:#8acb8e}
+.lesson-content{display:none;margin-top:14px;padding-top:13px;border-top:1px solid var(--line);color:#d6e8db;font-size:13px;line-height:1.65}
+.lesson.open .lesson-content{display:block}
+.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.game-card{display:flex;flex-direction:column;min-height:230px}
+.game-card .btn{margin-top:auto;align-self:flex-start}
+.game-stage{margin-top:18px;padding:22px;background:#0e241d;border:1px solid #426752;border-radius:20px;min-height:220px}
+.game-stage h3{margin-top:0}
+.choice-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.choice{border:1px solid #547761;background:#1a3a2d;color:white;padding:12px;border-radius:14px;text-align:center;transition:.18s}
+.choice:hover{border-color:var(--lime);background:#28513c;transform:translateY(-2px)}
+.choice.water-bob{animation:floatWater 2.6s infinite ease-in-out}
+.choice.correct-choice{border-color:var(--lime);background:#25573b}
+.choice.wrong-choice{border-color:var(--red);background:#4a2525}
+.feedback{margin-top:12px;padding:12px;border-radius:12px;background:#244536;color:#dff6e4;line-height:1.5}
+.bins{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.bin{border:2px dashed #7da58a;border-radius:16px;padding:13px 8px;text-align:center;min-height:104px;background:#183a2e;color:white;transition:.16s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.bin:hover,.bin.drag-over{border-color:var(--lime);background:#265442;transform:scale(1.03)}
+.bin strong{display:block;font-size:13px}.bin span{font-size:28px}.bin small{color:var(--muted);font-size:10px}
+.sorter-arena{position:relative;min-height:240px;border-radius:18px;border:1px solid #3c6753;background:radial-gradient(circle at 18% 20%,#7be09822 0,transparent 35%),radial-gradient(circle at 82% 75%,#74d2c81c 0,transparent 38%),linear-gradient(155deg,#122c23,#0c1e18);padding:14px;margin:12px 0;overflow:hidden}
+.sorter-stream{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;min-height:185px;padding:10px}
+.waste{padding:12px 15px;background:linear-gradient(145deg,#2a5240,#1c3b2e);border:1px solid #75a687;border-radius:15px;color:white;cursor:grab;font-weight:700;box-shadow:0 10px 22px #0004;animation:driftCard 3.2s infinite ease-in-out;user-select:none;touch-action:none}
+.waste:nth-child(2n){animation-duration:2.7s;animation-delay:.4s}
+.waste:nth-child(3n){animation-duration:3.6s;animation-delay:.8s}
+.waste:hover{border-color:var(--lime);filter:brightness(1.08)}
+.waste:active{cursor:grabbing;animation:none;transform:scale(1.06)}
+.waste.selected{outline:2px solid var(--lime);background:linear-gradient(145deg,#356b52,#224938)}
+.combo-pill{display:inline-flex;align-items:center;gap:6px;background:#254d3b;border:1px solid #74b38b;color:var(--lime);padding:4px 10px;border-radius:999px;font-weight:800;font-size:12px}
+.combo-pill.hot{background:#483c17;border-color:var(--gold);color:var(--gold)}
+.game-canvas-wrap{position:relative;background:linear-gradient(#bce8a0,#6bbd83 58%,#276849);border-radius:16px;overflow:hidden}
+canvas{display:block;width:100%;max-width:720px;margin:auto;touch-action:none}
+.game-controls{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+input,textarea,select{background:#0d211b;border:1px solid #466a57;border-radius:11px;padding:11px;color:white;width:100%;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--lime)}
+label{display:block;color:#c6dacd;font-size:12px;margin:10px 0 6px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mission{display:flex;flex-direction:column}
+.mission .btn{margin-top:auto;align-self:flex-start}
+.mission.done{border-color:#8bcf8f}
+.profile-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:16px}
+.avatar-box{text-align:center}
+.avatar{font-size:85px;width:150px;height:150px;margin:10px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#c6f18b,#409c74);border:7px solid #315e47}
+.big-number{font-size:37px;color:var(--lime);font-weight:900}
+.achievement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.achievement{padding:12px;border:1px solid var(--line);background:#17352a;border-radius:14px;text-align:center;opacity:.45}
+.achievement.unlocked{opacity:1;border-color:#8bcf8f;background:#214a35}
+.achievement span{font-size:27px;display:block}
+.challenge-list{display:grid;gap:10px}
+.challenge{display:flex;gap:12px;align-items:flex-start;padding:14px;background:#17352a;border:1px solid var(--line);border-radius:15px}
+.challenge input{width:auto;margin-top:3px;accent-color:#a5e78c}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th,.table td{padding:12px;border-bottom:1px solid var(--line);text-align:left}
+.table th{color:var(--lime)}
+.eco-meter{font-size:44px;font-weight:900;color:var(--lime)}
+.notice{padding:13px 15px;border-radius:13px;background:#244636;border-left:4px solid var(--lime);color:#d9eddf;font-size:13px;line-height:1.55}
+.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.team-role{color:var(--lime);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.team-name{font-size:21px;font-weight:800;margin:6px 0 4px;color:var(--text)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.certificate-banner{display:none;margin-top:18px;padding:22px;border-radius:22px;border:2px solid var(--gold);background:linear-gradient(135deg,#214835,#163228);box-shadow:0 15px 40px #0006}
+.certificate-banner.ready{display:block}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#040d0acc;backdrop-filter:blur(6px);z-index:110;padding:18px;overflow:auto;align-items:center;justify-content:center}
+.modal-backdrop.open{display:flex}
+.certificate-sheet{max-width:760px;width:100%;background:linear-gradient(160deg,#f7fbf3,#e5f5e3);color:#143126;border:8px double #2f7a53;border-radius:22px;padding:34px 30px;text-align:center;box-shadow:0 24px 60px #0009;position:relative}
+.certificate-sheet h2{font-size:32px;margin:8px 0;color:#174731;letter-spacing:1px}
+.cert-recipient{font-size:30px;font-weight:900;color:#0f3a27;border-bottom:2px solid #4d8c68;display:inline-block;padding:4px 24px;margin:12px 0}
+.cert-stats{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:18px 0;font-size:14px}
+.cert-stat{background:#ffffffcc;border:1px solid #8ec29e;border-radius:12px;padding:10px 14px}
+.cert-meta{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:26px;padding-top:14px;border-top:1px solid #96c4a4;font-size:12px;color:#2c5942;text-align:left}
+.teacher-box{margin-top:18px;border:1px dashed #ffd47788;background:#193126}
+.teacher-answers{margin-top:12px;display:grid;gap:8px}
+.teacher-answer-item{padding:10px 12px;border-radius:12px;background:#10241d;border:1px solid #355849;font-size:13px}
+.footer{border-top:1px solid var(--line);padding:20px 5px;color:#91aa9a;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#d4f59d;color:#173328;padding:12px 18px;border-radius:14px;font-weight:800;z-index:120;box-shadow:var(--shadow);transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-nav{display:none}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+@media print{
+ body *{visibility:hidden}
+ #certModal,#certModal *{visibility:visible}
+ #certModal{position:fixed;inset:0;background:white;padding:0}
+ .no-print{display:none !important}
+ .certificate-sheet{box-shadow:none;max-width:100%;border-radius:0}
+}
+@media(max-width:1100px){.nav button,.nav-trigger{padding:8px 9px;font-size:12px}.brand{min-width:145px}.stats .stat:last-of-type{display:none}}
+@media(max-width:820px){
+ .app{padding:9px}.topbar{top:5px;padding:10px;border-radius:17px;flex-wrap:wrap}.nav{display:none}.menu-toggle{display:inline-flex}.stats{margin-left:auto}.brand strong{font-size:15px}
+ .mobile-nav{display:none;position:sticky;top:75px;z-index:25;background:#102820f8;border:1px solid var(--line);border-radius:15px;padding:8px;margin-top:7px;grid-template-columns:repeat(2,1fr);gap:5px;backdrop-filter:blur(12px)}
+ .mobile-nav.open{display:grid}.mobile-nav button{font-size:12px;justify-content:flex-start}
+ main{padding-top:14px}.hero{grid-template-columns:1fr;padding:25px 20px}.hero-art{min-height:200px}.planet{width:190px;font-size:100px}.mascot{font-size:53px;right:12%}
+ .grid,.lesson-grid,.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.map-layout,.profile-layout{grid-template-columns:1fr}.map-board{min-height:490px}
+ .location{width:110px;padding:8px 5px}.loc1{left:3%}.loc2{left:35%}.loc3{right:2%}.loc4{left:4%}.loc5{right:3%}
+ .choice-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ .stat{padding:7px 8px;font-size:10px}.stat b{font-size:13px}.brand{min-width:0}.logo{width:38px;height:38px}
+ .hero{padding:22px 17px}.lead{font-size:14px}h1{font-size:39px}.section-head h2{font-size:21px}
+ .grid,.lesson-grid,.game-grid,.team-grid{grid-template-columns:1fr}.map-board{min-height:450px}
+ .location{width:98px}.location .emoji{font-size:25px}.location b{font-size:10px}.location small{font-size:9px}
+ .loc1{top:7%;left:2%}.loc2{top:39%;left:33%}.loc3{top:7%;right:2%}.loc4{bottom:8%;left:2%}.loc5{bottom:8%;right:2%}
+ .bins{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.achievement-grid{grid-template-columns:repeat(2,1fr)}
+ .choice-list{grid-template-columns:repeat(2,1fr)}.page-title{font-size:29px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="logo">🌱</div><div><strong>ECO QUEST</strong><small>ЕКОЛОГІЧНА МІСІЯ: ВРЯТУЙ ПЛАНЕТУ</small></div></div>
+ <nav class="nav" id="desktopNav" aria-label="Головна навігація">
+  <button class="active" data-page="home">Головна</button>
+  <button data-page="map">Карта</button>
+  <button data-page="academy">ЕкоАкадемія</button>
+  <button data-page="games">ЕкоГейм</button>
+  <div class="nav-group" id="groupActivities">
+   <button type="button" class="nav-trigger" data-group="groupActivities" aria-haspopup="true" aria-expanded="false">Активності ▾</button>
+   <div class="dropdown-menu">
+    <button data-page="missions">🎯 Місії</button>
+    <button data-page="challenges">🌿 Челенджі</button>
+    <button data-page="lab">🧪 ЕкоЛаб</button>
+   </div>
+  </div>
+  <div class="nav-group" id="groupProgress">
+   <button type="button" class="nav-trigger" data-group="groupProgress" aria-haspopup="true" aria-expanded="false">Прогрес ▾</button>
+   <div class="dropdown-menu">
+    <button data-page="profile">👤 Мій профіль</button>
+    <button data-page="rating">🏆 Рейтинг</button>
+   </div>
+  </div>
+  <button data-page="about">Про проєкт</button>
+ </nav>
+ <div class="stats">
+  <span class="demo-pill" id="demoBadge">🎓 Демо-режим</span>
+  <div class="stat">⭐ <b id="headerPoints">0</b> балів</div>
+  <div class="stat">🌍 <b id="headerPlanet">0%</b></div>
+  <button type="button" class="sound-btn" id="soundToggle" title="Увімкнути або вимкнути звукові ефекти" aria-label="Звукові ефекти">🔊</button>
+  <button type="button" class="btn small menu-toggle" id="menuToggle">☰ Меню</button>
+ </div>
+</header>
+<nav class="mobile-nav" id="mobileNav" aria-label="Мобільна навігація">
+ <button data-page="home">🏠 Головна</button>
+ <button data-page="map">🗺️ Карта</button>
+ <button data-page="academy">📚 Академія</button>
+ <button data-page="games">🎮 Ігри</button>
+ <button data-page="missions">🎯 Місії</button>
+ <button data-page="challenges">🌿 Челенджі</button>
+ <button data-page="lab">🧪 ЕкоЛаб</button>
+ <button data-page="profile">👤 Профіль</button>
+ <button data-page="rating">🏆 Рейтинг</button>
+ <button data-page="about">ℹ️ Про проєкт</button>
+</nav>
+<main>
+<section class="page active" id="page-home">
+ <div class="hero">
+  <div><div class="eyebrow">Твоя пригода починається зараз</div><h1>Світ потребує<br><span>тебе!</span></h1>
+   <p class="lead">Стань ЕкоГероєм, досліджуй планету, виконуй захопливі місії та перетворюй забруднені локації на квітучі природні світи. Кожна твоя дія має значення!</p>
+
+   <div class="name-start-box" id="homeNameBox">
+    <label for="homePlayerName">Введи своє ім'я, щоб розпочати гру</label>
+    <div class="name-start-row">
+     <input id="homePlayerName" type="text" maxlength="28" placeholder="Наприклад: Скороход Максим" autocomplete="name">
+     <button type="button" class="btn" id="startWithNameBtn">🚀 Почати гру</button>
+    </div>
+    <div class="name-error" id="homeNameError" role="alert"></div>
+    <div class="player-greeting" id="homeActivePlayer" style="display:none"></div>
+   </div>
+
+   <div class="hero-actions">
+    <button type="button" class="btn secondary" onclick="startAdventure('games')">🎮 Спробувати гру</button>
+    <button type="button" class="btn ghost" onclick="startAdventure('map')">🗺️ До карти місій</button>
+   </div>
+   <p style="font-size:12px;color:#b9d7c4;margin-top:16px">🌿 Навчайся граючи • Дій відповідально • Змінюй майбутнє</p>
+  </div>
+  <div class="hero-art"><div class="planet" id="heroPlanet">🌍</div><div class="mascot">🤖</div></div>
+ </div>
+ <div class="section-head"><div><h2>Твій внесок у відновлення планети</h2><p>Кожна виконана місія наближає нас до чистого світу</p></div></div>
+ <div class="card"><div class="mini-stat"><span>🌎 Загальний прогрес планети</span><b id="homePercent">0%</b></div><div class="progress-wrap"><div class="progress" id="homeProgress"></div></div><div class="mini-stat"><span id="homeStatus">Планета чекає на твою допомогу</span><span id="homeDone">0 із 5 локацій</span></div></div>
+ <div class="section-head"><div><h2>Обери свій напрям</h2><p>На платформі на тебе чекають різні способи допомогти природі</p></div></div>
+ <div class="grid">
+  <article class="card"><div class="card-icon">🗺️</div><h3>Досліджуй світ</h3><p>Відвідуй п'ять локацій, відкривай екологічні проблеми та виконуй місії.</p><button class="btn small secondary" onclick="startAdventure('map')">Відкрити карту →</button></article>
+  <article class="card"><div class="card-icon">🎮</div><h3>Грай та навчайся</h3><p>Сортуй відходи, очищуй річку, рятуй ліс і створюй екологічне місто.</p><button class="btn small secondary" onclick="startAdventure('games')">До ігор →</button></article>
+  <article class="card"><div class="card-icon">🏅</div><h3>Збирай досягнення</h3><p>Отримуй бали, відкривай нагороди та стеж за особистим прогресом.</p><button class="btn small secondary" onclick="startAdventure('profile')">Мій профіль →</button></article>
+ </div>
+ <div class="section-head"><div><h2>Порада від ЕкоБота</h2></div></div><div class="card"><div class="card-icon">🤖</div><p id="dailyTip" style="font-size:16px;color:#e1f4e6">Вимикай світло, коли виходиш із кімнати. Маленькі звички створюють великі зміни!</p><button class="btn small ghost" onclick="newTip()">Інша порада ↻</button></div>
+</section>
+
+<section class="page" id="page-map">
+ <div class="eyebrow">Світ ECO QUEST</div><h1 class="page-title">Карта екологічних пригод</h1><p class="page-intro">Обирай локацію, знайомся з проблемою та виконуй місії. Кожна відновлена територія візуально оживає на карті та відкриває наступний етап подорожі.</p>
+ <div class="map-layout"><div class="map-board" id="mapBoard"><div class="map-path"></div>
+  <button class="location loc1" data-loc="forest"><span class="emoji" id="emojiForest">🌲</span><b id="titleForest">Загублений ліс</b><small id="mapForest">Доступно</small></button>
+  <button class="location loc2 locked" data-loc="river"><span class="emoji" id="emojiRiver">💧</span><b id="titleRiver">Брудна річка</b><small id="mapRiver">🔒 Закрито</small></button>
+  <button class="location loc3 locked" data-loc="city"><span class="emoji" id="emojiCity">🏙️</span><b id="titleCity">Екомісто</b><small id="mapCity">🔒 Закрито</small></button>
+  <button class="location loc4 locked" data-loc="ocean"><span class="emoji" id="emojiOcean">🐢</span><b id="titleOcean">Океан без пластику</b><small id="mapOcean">🔒 Закрито</small></button>
+  <button class="location loc5 locked" data-loc="recycle"><span class="emoji" id="emojiRecycle">♻️</span><b id="titleRecycle">Місто сортування</b><small id="mapRecycle">🔒 Закрито</small></button>
+ </div>
+ <aside class="map-aside"><div class="card location-detail" id="locationDetail"><div class="card-icon">🧭</div><h3>Обери локацію</h3><p>Натисни на одну з позначок карти, щоб дізнатися про екологічну проблему та розпочати місію.</p></div><div class="card"><h3>Стан експедиції</h3><div class="mini-stat"><span>Відновлено локацій</span><b id="mapCount">0 / 5</b></div><div class="progress-wrap"><div class="progress" id="mapProgress"></div></div><p style="font-size:12px">Підказка: почни із Загубленого лісу. Після завершення місії територія розквітне і відкриється наступна локація.</p></div></aside></div>
+</section>
+
+<section class="page" id="page-academy">
+ <div class="eyebrow">Знання — твоя суперсила</div><h1 class="page-title">ЕкоАкадемія</h1><p class="page-intro">Вивчай короткі тематичні матеріали, відкривай цікаві факти та перевіряй знання. Натисни на картку, щоб розгорнути урок.</p>
+ <div class="grid lesson-grid">
+  <article class="card lesson"><div class="card-icon">🌳</div><div class="tag">Екосистеми</div><h3>Ліси — легені планети</h3><p>Чому дерева важливі для життя?</p><div class="lesson-content">Ліси поглинають вуглекислий газ, виділяють кисень, зберігають вологу та є домівкою для багатьох видів. Важливо берегти дерева, не залишати сміття та відновлювати зелені насадження.<br><b>Спробуй:</b> назви три способи збереження лісу.</div><button class="btn small secondary">Читати урок</button></article>
+  <article class="card lesson"><div class="card-icon">💧</div><div class="tag">Водні ресурси</div><h3>Вода — джерело життя</h3><p>Як берегти водойми та економити воду?</p><div class="lesson-content">Прісна вода є обмеженим ресурсом. Не можна виливати небезпечні речовини у водойми, залишати сміття на берегах. Закривай кран, коли вода не потрібна, та повідомляй дорослих про забруднення.<br><b>Спробуй:</b> склади правило економії води.</div><button class="btn small secondary">Читати урок</button></article>
+  <article class="card lesson"><div class="card-icon">🌬️</div><div class="tag">Атмосфера</div><h3>Чисте повітря</h3><p>Що впливає на якість повітря?</p><div class="lesson-content">На повітря впливають транспорт, промисловість і спалювання відходів. Допомагають громадський транспорт, ходьба, велосипед, озеленення та енергоощадність.<br><b>Спробуй:</b> запропонуй екологічний маршрут до школи.</div><button class="btn small secondary">Читати урок</button></article>
+  <article class="card lesson"><div class="card-icon">♻️</div><div class="tag">Відходи</div><h3>Друге життя речей</h3><p>Як зменшити кількість сміття?</p><div class="lesson-content">Найкраще спочатку не створювати зайвих відходів: користуватися багаторазовими речами, ремонтувати та повторно використовувати предмети. Те, що можна переробити, слід сортувати відповідно до місцевих правил.<br><b>Спробуй:</b> знайди нове застосування старій коробці.</div><button class="btn small secondary">Читати урок</button></article>
+  <article class="card lesson"><div class="card-icon">☀️</div><div class="tag">Енергія</div><h3>Енергія майбутнього</h3><p>Сонце, вітер і відповідальне споживання.</p><div class="lesson-content">Сонячні панелі та вітрові установки використовують відновлювані джерела енергії. Енергію також допомагає заощаджувати вимкнення непотрібного освітлення та приладів.<br><b>Спробуй:</b> знайди вдома три способи економії електроенергії.</div><button class="btn small secondary">Читати урок</button></article>
+  <article class="card lesson"><div class="card-icon">🦋</div><div class="tag">Біорізноманіття</div><h3>Дім для всіх</h3><p>Чому потрібно захищати рослин і тварин?</p><div class="lesson-content">Кожен вид має роль у природі. Зникнення одного виду може вплинути на інші. Не руйнуй гнізда, не турбуй диких тварин, бережи природні місця існування.<br><b>Спробуй:</b> обери місцевий вид рослини або тварини та дізнайся, як його берегти.</div><button class="btn small secondary">Читати урок</button></article>
+ </div>
+ <div class="section-head"><div><h2>Мініперевірка знань</h2><p>12 запитань із поясненнями відповідей · +5 балів за кожну правильну відповідь</p></div></div>
+ <div class="card">
+  <div class="mini-stat"><span id="quizCounter">Запитання 1 із 12</span><span>Правильних відповідей: <b id="quizCorrectCount">0</b></span></div>
+  <div id="quizArea"><h3 id="quizQuestion"></h3><div class="choice-list" id="quizChoices"></div><div id="quizFeedback"></div></div>
+  <div class="btn-row"><button class="btn small secondary" id="nextQuiz">Наступне запитання →</button><button class="btn small ghost" id="randomQuiz">Випадкове запитання ↻</button></div>
+ </div>
+</section>
+
+<section class="page" id="page-games">
+ <div class="eyebrow">Навчайся граючи</div><h1 class="page-title">Ігрова лабораторія — ЕкоГейм</h1><p class="page-intro">Обирай гру! Тут є динамічне сортування з комбо та таймером, аркадний рятівник лісу, очищення водойми та стратегічне будівництво.</p>
+ <div class="grid game-grid">
+  <article class="card game-card"><div class="card-icon">♻️</div><div class="tag">Динаміка · Комбо · Перетягування</div><h3>1. Сортувальник</h3><p>Предмети з'являються хвилями та прискорюються на час! Перетягуй або натискай пляшку, папір, картон, скло та батарейку у потрібний контейнер.</p><button class="btn small" onclick="startGame('sort')">Грати</button></article>
+  <article class="card game-card"><div class="card-icon">🌲</div><div class="tag">Аркада · WASD / Стрілки / Свайпи</div><h3>2. Рятівник лісу</h3><p>Керуй ЕкоБотом на час, збирай еко-предмети на галявині та обходь рухомі хмаринки диму й колючі кущі.</p><button class="btn small" onclick="startGame('forest')">Грати</button></article>
+  <article class="card game-card"><div class="card-icon">💧</div><div class="tag">Швидкість і уважність</div><h3>3. Чиста річка</h3><p>Обирай пластикові предмети серед рухомих об'єктів у воді. Не чіпай риб і водних мешканців.</p><button class="btn small" onclick="startGame('river')">Грати</button></article>
+  <article class="card game-card"><div class="card-icon">🏙️</div><div class="tag">Стратегія</div><h3>4. Побудуй екомісто</h3><p>Маєш умовний бюджет. Обирай екологічні об'єкти та створи місто з чистим повітрям.</p><button class="btn small" onclick="startGame('city')">Грати</button></article>
+  <article class="card game-card"><div class="card-icon">🐢</div><div class="tag">Пошук предметів</div><h3>5. Океан без пластику</h3><p>Знайди пластикові предмети серед мешканців океану та допоможи зберегти чисту воду.</p><button class="btn small" onclick="startGame('ocean')">Грати</button></article>
+ </div>
+ <div class="game-stage" id="gameStage"><div class="card-icon">🎮</div><h3>Ігрове поле</h3><p class="page-intro">Обери одну з ігор вище — вона з'явиться тут. Результати зараховуються до твого профілю.</p></div>
+</section>
+
+<section class="page" id="page-missions">
+ <div class="eyebrow">Реальні корисні дії</div><h1 class="page-title">ЕкоМісії — виклик прийнято!</h1><p class="page-intro">Виконуй завдання, які допомагають переносити екологічні знання у повсякденне життя. Твої відповіді зберігаються в профілі.</p>
+ <div class="grid" id="missionGrid">
+  <article class="card mission" data-mission="0"><div class="card-icon">💡</div><div class="tag">Щоденна звичка · 20 балів</div><h3>Економний день</h3><p>Склади план із трьох способів економії води або електроенергії вдома.</p><textarea rows="3" placeholder="Мій план економії..."></textarea><button class="btn small" onclick="completeMission(0,this)">Позначити виконаною</button></article>
+  <article class="card mission" data-mission="1"><div class="card-icon">🚯</div><div class="tag">Пластик · 20 балів</div><h3>Без пластику</h3><p>Запропонуй три альтернативи одноразовим пластиковим речам.</p><textarea rows="3" placeholder="Мої ідеї..."></textarea><button class="btn small" onclick="completeMission(1,this)">Позначити виконаною</button></article>
+  <article class="card mission" data-mission="2"><div class="card-icon">🔎</div><div class="tag">Спостереження · 30 балів</div><h3>Екорозвідник</h3><p>Опиши екологічну проблему, яку можна помітити у своїй громаді, та запропонуй безпечний спосіб її розв'язання.</p><textarea rows="3" placeholder="Моє спостереження та пропозиція..."></textarea><button class="btn small" onclick="completeMission(2,this)">Позначити виконаною</button></article>
+  <article class="card mission" data-mission="3"><div class="card-icon">🏫</div><div class="tag">Школа · 30 балів</div><h3>Зелена школа</h3><p>Запропонуй три реалістичні способи зробити шкільне середовище екологічнішим.</p><textarea rows="3" placeholder="Мої пропозиції..."></textarea><button class="btn small" onclick="completeMission(3,this)">Позначити виконаною</button></article>
+  <article class="card mission" data-mission="4"><div class="card-icon">🧰</div><div class="tag">Повторне використання · 20 балів</div><h3>Друге життя речей</h3><p>Придумай, як повторно використати стару коробку, банку або іншу безпечну річ.</p><textarea rows="3" placeholder="Моя екоідея..."></textarea><button class="btn small" onclick="completeMission(4,this)">Позначити виконаною</button></article>
+  <article class="card mission" data-mission="5"><div class="card-icon">🌼</div><div class="tag">Біорізноманіття · 30 балів</div><h3>Друг природи</h3><p>Обери місцеву рослину або тварину та підготуй коротку пам'ятку про її охорону.</p><textarea rows="3" placeholder="Моя пам'ятка..."></textarea><button class="btn small" onclick="completeMission(5,this)">Позначити виконаною</button></article>
+ </div>
+</section>
+
+<section class="page" id="page-lab">
+ <div class="eyebrow">Досліджуй і відкривай</div><h1 class="page-title">ЕкоЛабораторія</h1><p class="page-intro">Виконуй віртуальні експерименти. Змінюй параметри та спостерігай за результатами. Числа є навчальною моделлю, а не вимірюванням реального довкілля.</p>
+ <div class="grid">
+  <article class="card"><div class="card-icon">💧</div><h3>Скільки води можна заощадити?</h3><p>Зміни кількість хвилин, протягом яких кран залишається відкритим без потреби. Для моделі використано умовну витрату 6 літрів за хвилину.</p><label>Зайві хвилини на день</label><input type="range" id="waterMinutes" min="0" max="15" value="5"><div class="eco-meter" id="waterSaved">30 л</div><p>Умовна кількість води, яку можна заощадити за день.</p></article>
+  <article class="card"><div class="card-icon">🗑️</div><h3>Скільки відходів утворюється?</h3><p>Введи умовну кількість людей та середню масу відходів на одну людину за день.</p><div class="form-grid"><div><label>Кількість людей</label><input id="people" type="number" min="1" max="100" value="4"></div><div><label>Кг на людину</label><input id="wastePerPerson" type="number" min="0" max="10" step=".1" value="1"></div></div><div class="eco-meter" id="wasteTotal">4.0 кг</div><p>Орієнтовна маса відходів за день за введеними умовними даними.</p></article>
+  <article class="card"><div class="card-icon">⚡</div><h3>Енергоощадний будинок</h3><p>Обери дії, які допомагають відповідальніше споживати електроенергію.</p><div class="challenge-list" id="energyChoices"><label class="challenge"><input type="checkbox" value="1" checked> Вимикати світло в порожній кімнаті</label><label class="challenge"><input type="checkbox" value="1" checked> Вимикати прилади, якщо вони не потрібні</label><label class="challenge"><input type="checkbox" value="1"> Залишати світло ввімкненим на весь день</label><label class="challenge"><input type="checkbox" value="1" checked> Використовувати денне освітлення</label></div><div class="eco-meter" id="energyScore">3 / 3</div><p>Кількість обраних корисних звичок.</p></article>
+ </div>
+ <div class="section-head"><div><h2>Модель росту дерева</h2><p>Досліди, як умови догляду впливають на віртуальну рослину</p></div></div>
+ <div class="card"><div style="font-size:65px;text-align:center" id="treeEmoji">🌿</div><label>Рівень догляду</label><input type="range" id="treeCare" min="0" max="100" value="30"><div class="progress-wrap"><div class="progress" id="treeProgress" style="width:30%"></div></div><p id="treeText">З'являються нові листочки.</p></div>
+</section>
+
+<section class="page" id="page-profile">
+ <div class="eyebrow">Твій шлях ЕкоГероя</div><h1 class="page-title">Мій ЕкоПрофіль</h1><p class="page-intro">Тут зберігаються твої бали, рівень, виконані місії, нагороди та резервна копія прогресу.</p>
+ <div class="profile-layout">
+  <div class="card avatar-box">
+   <div class="avatar">🤖</div>
+   <h2 id="profileName">ЕкоГерой</h2>
+   <label for="heroName">Ім'я учня / персонажа</label>
+   <input id="heroName" maxlength="28" placeholder="Введи ім'я та прізвище">
+   <button class="btn small" style="margin-top:10px" onclick="saveName()">Зберегти ім'я</button>
+   <hr>
+   <div class="big-number" id="profilePoints">0</div>
+   <div style="color:var(--muted)">набраних балів</div>
+   <h3 id="profileLevel">Рівень 1 · Новачок</h3>
+   <div class="btn-row" style="justify-content:center">
+    <button class="btn small secondary" onclick="openCertificate()">🏅 Сертифікат ЕкоГероя</button>
+    <button class="btn small ghost" onclick="downloadProjectCard()">📄 Чернетка Картки (.txt)</button>
+   </div>
+  </div>
+  <div class="card">
+   <h3>Мій прогрес</h3>
+   <div class="mini-stat"><span>Відновлення планети</span><b id="profilePercent">0%</b></div>
+   <div class="progress-wrap"><div class="progress" id="profileProgress"></div></div>
+   <div class="grid" style="grid-template-columns:repeat(2,1fr);margin-top:18px">
+    <div class="card"><div class="big-number" id="profileMissions">0</div><p>Виконано місій</p></div>
+    <div class="card"><div class="big-number" id="profileGames">0</div><p>Завершено ігор</p></div>
+   </div>
+   <h3>Мої досягнення</h3>
+   <div class="achievement-grid" id="achievements"></div>
+   <hr>
+   <h3>Збереження та перенесення прогресу</h3>
+   <p style="margin-top:0">Експортуй файл прогресу, щоб перенести результати на інший комп'ютер або показати вчителю, або імпортуй раніше збережений файл.</p>
+   <div class="btn-row">
+    <button class="btn small secondary" onclick="exportProgress()">⬇️ Експортувати прогрес (.json)</button>
+    <button class="btn small secondary" onclick="document.getElementById('importFile').click()">⬆️ Імпортувати прогрес</button>
+    <button class="btn small danger" onclick="resetProgress()">🗑️ Скинути прогрес</button>
+    <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importProgress(event)">
+   </div>
+  </div>
+ </div>
+ <div class="certificate-banner" id="certBanner">
+  <div class="card-top">
+   <div>
+    <div class="eyebrow">Вітаємо з високим результатом!</div>
+    <h3 style="margin:6px 0;font-size:21px">🏅 Твій сертифікат ЕкоГероя доступний!</h3>
+    <p style="margin:0;color:#dff6e4">Ти довів(ла) свою турботу про довкілля. Відкрий сертифікат, щоб переглянути його або зберегти / роздрукувати.</p>
+   </div>
+   <button class="btn" onclick="openCertificate()">Відкрити сертифікат</button>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="page-challenges">
+ <div class="eyebrow">Малі кроки — великі зміни</div><h1 class="page-title">ЕкоЧелендж</h1><p class="page-intro">Обирай реальні екологічні ініціативи, які можна виконати вдома або в школі. Дій лише безпечно та за погодженням із дорослими, якщо це потрібно.</p>
+ <div class="grid">
+  <article class="card"><div class="card-icon">🌿</div><h3>Екоідея тижня</h3><p id="weeklyIdea">Спробуй протягом тижня користуватися багаторазовою пляшкою для води замість одноразової.</p><button class="btn small secondary" onclick="rotateIdea()">Інша ідея ↻</button></article>
+  <article class="card"><div class="card-icon">📣</div><h3>Запропонуй власну акцію</h3><p>Опиши корисну ініціативу для класу або школи. Твоя ідея залишиться у списку на цьому пристрої.</p><button class="btn small" onclick="document.getElementById('ideaForm').scrollIntoView({behavior:'smooth'})">Додати ідею</button></article>
+  <article class="card"><div class="card-icon">🤝</div><h3>Працюй командою</h3><p>Обговори ідею з однокласниками, розподіліть ролі та підготуйте план дій.</p><span class="tag">Спільна дія</span></article>
+ </div>
+ <div class="section-head"><div><h2>Мої екологічні ініціативи</h2><p>Додай ідею, яку хотів би реалізувати</p></div></div>
+ <div class="card" id="ideaForm"><label>Назва ініціативи</label><input id="ideaTitle" placeholder="Наприклад: Зелений куточок класу"><label>Короткий опис</label><textarea id="ideaDescription" rows="3" placeholder="Що плануємо зробити?"></textarea><button class="btn" onclick="addIdea()">Зберегти ідею</button><div id="ideasList" style="margin-top:14px"></div></div>
+</section>
+
+<section class="page" id="page-rating">
+ <div class="eyebrow">Твої досягнення</div><h1 class="page-title">ЕкоРейтинг</h1><p class="page-intro">Переглядай свій результат та історію успіхів. Це локальний рейтинг поточного профілю, а не спільна таблиця учасників з різних пристроїв.</p>
+ <div class="grid"><div class="card"><div class="card-icon">⭐</div><div class="big-number" id="ratingPoints">0</div><p>Загальна кількість балів</p></div><div class="card"><div class="card-icon">🗺️</div><div class="big-number" id="ratingLocations">0/5</div><p>Відновлено локацій</p></div><div class="card"><div class="card-icon">🎮</div><div class="big-number" id="ratingGames">0</div><p>Ігор завершено</p></div></div>
+ <div class="section-head"><div><h2>Мої результати</h2></div></div><div class="card"><table class="table"><thead><tr><th>Показник</th><th>Результат</th></tr></thead><tbody><tr><td>Бали</td><td id="tablePoints">0</td></tr><tr><td>Виконані місії</td><td id="tableMissions">0</td></tr><tr><td>Завершені ігри</td><td id="tableGames">0</td></tr><tr><td>Відновлені локації</td><td id="tableLocations">0</td></tr><tr><td>Досягнення</td><td id="tableBadges">0</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="page-about">
+ <div class="eyebrow">Наука • Природа • Технології</div><h1 class="page-title">Про проєкт ECO QUEST</h1><p class="page-intro">ECO QUEST — навчально-ігрова вебплатформа, створена для формування екологічної свідомості школярів через інтерактивні завдання, моделювання та ігрову діяльність.</p>
+ <div class="team-grid">
+  <article class="card">
+   <div class="card-icon">🧑‍💻</div>
+   <div class="team-role">Автор проєкту</div>
+   <div class="team-name">Скороход Максим</div>
+   <p>Розробка ідеї, інтерактивних ігор, візуального оформлення та ігрової механіки платформи ECO QUEST.</p>
+  </article>
+  <article class="card">
+   <div class="card-icon">👩‍🏫</div>
+   <div class="team-role">Керівник проєкту</div>
+   <div class="team-name">Парфенюк Яна Володимирівна</div>
+   <p>Методичний супровід, координація роботи над проєктом, перевірка змістовної частини та підтримка під час реалізації.</p>
+  </article>
+ </div>
+ <div class="section-head"><div><h2>Основні складові проєкту</h2></div></div>
+ <div class="grid">
+  <article class="card"><div class="card-icon">🎯</div><h3>Мета</h3><p>Заохотити школярів дізнаватися про екологічні проблеми, розвивати відповідальне ставлення до довкілля та застосовувати знання у повсякденному житті.</p></article>
+  <article class="card"><div class="card-icon">💡</div><h3>Актуальність</h3><p>Екологічна освіта потребує зрозумілих і доступних цифрових інструментів, які поєднують інформацію, практику та мотивацію.</p></article>
+  <article class="card"><div class="card-icon">🧑‍🎓</div><h3>Для кого</h3><p>Школярі, насамперед учні середньої школи, учителі та всі, хто хоче вивчати екологічні теми в інтерактивній формі.</p></article>
+ </div>
+ <div class="section-head"><div><h2>Технології</h2></div></div><div class="card"><div class="badge-list"><span class="badge-chip">HTML5 — структура</span><span class="badge-chip">CSS3 — оформлення</span><span class="badge-chip">JavaScript — логіка та ігри</span><span class="badge-chip">LocalStorage & JSON — прогрес</span><span class="badge-chip">Canvas — ігрова графіка</span><span class="badge-chip">Web Audio API — звукові ефекти</span></div></div>
+ <div class="section-head"><div><h2>Практична цінність</h2></div></div><div class="card"><p>Платформу можна використовувати на уроках інформатики та природничих дисциплін, виховних годинах, екологічних заходах і для самостійного навчання. Сайт працює як один HTML-файл без встановлення додаткових програм та без обов'язкового підключення до інтернету.</p><div class="notice">Навчальні розрахунки та відсоток відновлення планети є ігровою моделлю. Вони не є науковими вимірюваннями стану реального довкілля.</div><hr><p style="margin:0;color:var(--text)"><b>Автор проєкту:</b> Скороход Максим · <b>Керівник проєкту:</b> Парфенюк Яна Володимирівна</p></div>
+
+ <div class="section-head"><div><h2>Режим учителя та демонстрації</h2><p>Інструменти для перевірки учнівських робіт і захисту проєкту</p></div></div>
+ <div class="card teacher-box">
+  <div class="card-top">
+   <div>
+    <span class="tag">Для вчителя / журі</span>
+    <h3>Демонстраційний доступ та перегляд відповідей</h3>
+    <p>Дозволяє під час презентації чи перевірки відкрити всі локації на карті, нарахувати тестові бали або переглянути відповіді учня у місіях.</p>
+   </div>
+  </div>
+  <div class="btn-row">
+   <button class="btn small secondary" id="toggleDemoBtn" onclick="toggleDemoMode()">🎓 Увімкнути демо-режим</button>
+   <button class="btn small secondary" onclick="unlockAllDemo()">🗺️ Відкрити всі 5 локацій</button>
+   <button class="btn small secondary" onclick="toggleAnswersView()">📋 Показати відповіді місій</button>
+   <button class="btn small secondary" onclick="downloadProjectCard()">📄 Завантажити чернетку Картки (.txt)</button>
+  </div>
+  <div class="teacher-answers" id="teacherAnswersBox" style="display:none"></div>
+ </div>
+</section>
+</main>
+<footer class="footer"><span>🌱 ECO QUEST · Автор: Скороход Максим · Керівник: Парфенюк Яна Володимирівна</span><span>Навчайся граючи. Дій відповідально.</span></footer>
+</div>
+
+<div class="modal-backdrop" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certTitle">
+ <div class="certificate-sheet">
+  <div style="font-size:44px">🌍🏅🌱</div>
+  <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#2f7a53;font-weight:800">Освітня екологічна платформа ECO QUEST</div>
+  <h2 id="certTitle">СЕРТИФІКАТ ЕКОГЕРОЯ</h2>
+  <p style="margin:6px 0;color:#2d5740">Цим засвідчується, що</p>
+  <div class="cert-recipient" id="certUserName">ЕкоГерой</div>
+  <p style="max-width:560px;margin:10px auto;line-height:1.55;color:#224734" id="certDescription">успішно долучився(лася) до екологічної місії порятунку планети, продемонстрував(ла) знання про збереження довкілля та відповідальне ставлення до природи.</p>
+  <div class="cert-stats">
+   <div class="cert-stat">⭐ Набрано балів: <b id="certPoints">0</b></div>
+   <div class="cert-stat">🗺️ Відновлено локацій: <b id="certLocations">0 / 5</b></div>
+   <div class="cert-stat">🏆 Рівень: <b id="certLevel">Новачок</b></div>
+  </div>
+  <div class="cert-meta">
+   <div><b>Автор проєкту:</b> Скороход Максим<br><b>Керівник проєкту:</b> Парфенюк Яна Володимирівна</div>
+   <div><b>Дата видачі:</b> <span id="certDate"></span><br><b>Статус планети:</b> <span id="certPlanet">0%</span></div>
+  </div>
+  <div class="btn-row no-print" style="justify-content:center;margin-top:22px">
+   <button class="btn" onclick="window.print()">🖨️ Роздрукувати / Зберегти PDF</button>
+   <button class="btn secondary" onclick="closeCertificate()">Закрити</button>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast">Досягнення збережено!</div>
+<script>
+const defaultState={points:0,completedLocations:[],completedMissions:[],missionTexts:{},completedGames:[],name:"",ideas:[],gameScores:{},soundOn:true,demoMode:false,quizCorrect:0};
+let state;
+try{state={...defaultState,...JSON.parse(localStorage.getItem("ecoQuestSave")||"{}")}}catch(e){state={...defaultState}}
+if(!state.missionTexts||typeof state.missionTexts!=="object")state.missionTexts={};
+const $=id=>document.getElementById(id);
+
+let audioCtx=null;
+function playTone(freqs,duration=0.14,type="sine",vol=0.08){
+ if(!state.soundOn)return;
+ try{
+  if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const now=audioCtx.currentTime;
+  freqs.forEach((f,idx)=>{
+   const osc=audioCtx.createOscillator();
+   const gain=audioCtx.createGain();
+   osc.type=type;
+   osc.frequency.setValueAtTime(f,now+idx*0.07);
+   gain.gain.setValueAtTime(vol,now+idx*0.07);
+   gain.gain.exponentialRampToValueAtTime(0.001,now+idx*0.07+duration);
+   osc.connect(gain);gain.connect(audioCtx.destination);
+   osc.start(now+idx*0.07);osc.stop(now+idx*0.07+duration);
+  });
+ }catch(e){}
+}
+const sfx={
+ click:()=>playTone([520],0.07,"triangle",0.04),
+ good:()=>playTone([523.25,659.25,783.99],0.16,"sine",0.08),
+ bad:()=>playTone([240,190],0.18,"sawtooth",0.06),
+ level:()=>playTone([440,554.37,659.25,880],0.24,"triangle",0.09)
+};
+function toggleSound(){
+ state.soundOn=!state.soundOn;
+ save();
+ if(state.soundOn)sfx.good();
+ toast(state.soundOn?"🔊 Звукові ефекти увімкнено":"🔇 Звукові ефекти вимкнено");
+}
+$("soundToggle").addEventListener("click",toggleSound);
+
+function save(){localStorage.setItem("ecoQuestSave",JSON.stringify(state));updateUI()}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
+function addPoints(n,msg){state.points+=n;save();toast(msg||`+${n} балів!`)}
+
+function hasEnteredName(){return Boolean((state.name||"").trim())}
+
+function submitHomeName(focusInput=false){
+ const input=$("homePlayerName");
+ const err=$("homeNameError");
+ const val=(input?input.value:"").trim();
+ if(!val){
+  sfx.bad();
+  if(err)err.textContent="Будь ласка, введи своє ім'я перед початком гри!";
+  if(focusInput&&input)input.focus();
+  return false;
+ }
+ state.name=val;
+ if(err)err.textContent="";
+ save();
+ sfx.good();
+ toast(`Вітаємо у грі, ${state.name}!`);
+ return true;
+}
+
+function startAdventure(targetPage="map"){
+ if(!hasEnteredName()){
+  showPage("home");
+  const input=$("homePlayerName");
+  const err=$("homeNameError");
+  if(err)err.textContent="Спочатку впиши своє ім'я на головній сторінці, щоб розпочати гру.";
+  if(input){
+   input.scrollIntoView({behavior:"smooth",block:"center"});
+   setTimeout(()=>input.focus(),220);
+  }
+  sfx.bad();
+  toast("Впиши своє ім'я на головній!");
+  return;
+ }
+ showPage(targetPage);
+}
+
+if($("startWithNameBtn")){
+ $("startWithNameBtn").addEventListener("click",()=>{
+  if(submitHomeName(true)){
+   showPage("map");
+  }
+ });
+}
+if($("homePlayerName")){
+ $("homePlayerName").addEventListener("input",()=>{
+  if($("homeNameError"))$("homeNameError").textContent="";
+ });
+ $("homePlayerName").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){
+   e.preventDefault();
+   if(submitHomeName(true)){
+    showPage("map");
+   }
+  }
+ });
+}
+
+function closeAllDropdowns(){
+ document.querySelectorAll(".nav-group.open").forEach(g=>{
+  g.classList.remove("open");
+  const tr=g.querySelector(".nav-trigger");
+  if(tr)tr.setAttribute("aria-expanded","false");
+ });
+}
+function syncNavActive(name){
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ document.querySelectorAll(".nav-group").forEach(group=>{
+  const hasActive=Boolean(group.querySelector(`[data-page="${name}"]`));
+  const trigger=group.querySelector(".nav-trigger");
+  if(trigger)trigger.classList.toggle("has-active",hasActive);
+ });
+}
+function showPage(name){
+ const target=$("page-"+name);
+ if(!target)return;
+ sfx.click();
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ target.classList.add("active");
+ syncNavActive(name);
+ closeAllDropdowns();
+ $("mobileNav").classList.remove("open");
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(name==="profile"||name==="rating")updateUI();
+}
+document.querySelectorAll(".nav-trigger").forEach(btn=>{
+ btn.addEventListener("click",event=>{
+  event.stopPropagation();
+  const group=btn.closest(".nav-group");
+  const isOpen=group.classList.contains("open");
+  closeAllDropdowns();
+  if(!isOpen){group.classList.add("open");btn.setAttribute("aria-expanded","true");}
+ });
+});
+document.addEventListener("click",function(event){
+ const button=event.target.closest("[data-page]");
+ if(button){event.preventDefault();showPage(button.dataset.page);return;}
+ if(!event.target.closest(".nav-group"))closeAllDropdowns();
+});
+document.addEventListener("keydown",function(event){
+ if(event.key==="Escape"){
+  closeAllDropdowns();
+  $("mobileNav").classList.remove("open");
+  closeCertificate();
+ }
+});
+$("menuToggle").addEventListener("click",function(event){event.preventDefault();$("mobileNav").classList.toggle("open");});
+
+function completedCount(){return state.completedLocations.length}
+function planetPercent(){return Math.min(100,Math.round(completedCount()*20+Math.min(20,state.points/25)))}
+function getLevelText(){
+ return state.points>=250?"Рівень 5 · Легенда природи":state.points>=150?"Рівень 4 · Екоексперт":state.points>=80?"Рівень 3 · Захисник":state.points>=30?"Рівень 2 · Помічник":"Рівень 1 · Новачок";
+}
+
+const locVisualMeta={
+ forest:{emoji:"🌲",doneEmoji:"🌳🌸",name:"Загублений ліс",doneName:"Квітучий ліс"},
+ river:{emoji:"💧",doneEmoji:"🏞️🐟",name:"Брудна річка",doneName:"Кришталева річка"},
+ city:{emoji:"🏙️",doneEmoji:"🌿🏙️",name:"Екомісто",doneName:"Зелене Екомісто"},
+ ocean:{emoji:"🐢",doneEmoji:"🐋🌊",name:"Океан без пластику",doneName:"Чистий океан"},
+ recycle:{emoji:"♻️",doneEmoji:"✨♻️",name:"Місто сортування",doneName:"Екоцентр сортування"}
+};
+
+function updateUI(){
+ const p=planetPercent(),c=completedCount();
+ const displayName=(state.name||"").trim()||"ЕкоГерой";
+ $("headerPoints").textContent=state.points;$("headerPlanet").textContent=p+"%";
+ $("homePercent").textContent=p+"%";$("homeProgress").style.width=p+"%";
+ $("homeDone").textContent=c+" із 5 локацій";$("mapCount").textContent=c+" / 5";$("mapProgress").style.width=c*20+"%";
+ $("homeStatus").textContent=p>=100?"Планету відновлено! Ти неймовірний ЕкоГерой!":p>=60?"Природа оживає — продовжуй!":p>=20?"Перші зміни вже помітні!":"Планета чекає на твою допомогу";
+
+ if($("homePlayerName") && document.activeElement!==$("homePlayerName")){
+  $("homePlayerName").value=state.name||"";
+ }
+ if($("homeActivePlayer")){
+  if(hasEnteredName()){
+   $("homeActivePlayer").style.display="inline-flex";
+   $("homeActivePlayer").textContent=`✅ Активний гравець: ${state.name}`;
+  }else{
+   $("homeActivePlayer").style.display="none";
+   $("homeActivePlayer").textContent="";
+  }
+ }
+
+ const heroPlanet=$("heroPlanet");
+ if(heroPlanet){
+  heroPlanet.textContent=c>=5?"🌺":c>=3?"🌿":"🌍";
+  heroPlanet.classList.toggle("blooming",c>=3);
+ }
+
+ $("soundToggle").textContent=state.soundOn?"🔊":"🔇";
+ $("soundToggle").classList.toggle("muted",!state.soundOn);
+ $("demoBadge").classList.toggle("active",Boolean(state.demoMode));
+ if($("toggleDemoBtn"))$("toggleDemoBtn").textContent=state.demoMode?"🎓 Вимкнути демо-режим":"🎓 Увімкнути демо-режим";
+
+ $("profilePoints").textContent=state.points;$("ratingPoints").textContent=state.points;$("tablePoints").textContent=state.points;
+ $("profilePercent").textContent=p+"%";$("profileProgress").style.width=p+"%";
+ $("ratingLocations").textContent=c+"/5";$("tableLocations").textContent=c;
+ $("profileMissions").textContent=state.completedMissions.length;$("tableMissions").textContent=state.completedMissions.length;
+ $("profileGames").textContent=state.completedGames.length;$("ratingGames").textContent=state.completedGames.length;$("tableGames").textContent=state.completedGames.length;
+ $("profileName").textContent=displayName;
+ if($("heroName") && document.activeElement!==$("heroName"))$("heroName").value=state.name||"";
+ $("profileLevel").textContent=getLevelText();
+
+ const mapBoard=$("mapBoard");
+ if(mapBoard){
+  mapBoard.classList.remove("restored-1","restored-3","restored-5");
+  if(c>=5)mapBoard.classList.add("restored-5");
+  else if(c>=3)mapBoard.classList.add("restored-3");
+  else if(c>=1)mapBoard.classList.add("restored-1");
+ }
+
+ const locs=["forest","river","city","ocean","recycle"];
+ const ids=["mapForest","mapRiver","mapCity","mapOcean","mapRecycle"];
+ const emojiIds=["emojiForest","emojiRiver","emojiCity","emojiOcean","emojiRecycle"];
+ const titleIds=["titleForest","titleRiver","titleCity","titleOcean","titleRecycle"];
+ locs.forEach((l,i)=>{
+  let el=document.querySelector(`[data-loc="${l}"]`);
+  let isDone=state.completedLocations.includes(l);
+  let unlocked=state.demoMode||i===0||state.completedLocations.includes(locs[i-1]);
+  el.classList.toggle("locked",!unlocked);
+  el.classList.toggle("done",isDone);
+  $(ids[i]).textContent=isDone?"✓ Відновлено":unlocked?"Доступно":"🔒 Закрито";
+  $(emojiIds[i]).textContent=isDone?locVisualMeta[l].doneEmoji:locVisualMeta[l].emoji;
+  $(titleIds[i]).textContent=isDone?locVisualMeta[l].doneName:locVisualMeta[l].name;
+ });
+
+ document.querySelectorAll(".mission").forEach(card=>{
+  const id=Number(card.dataset.mission);
+  const ta=card.querySelector("textarea");
+  const btn=card.querySelector("button");
+  if(state.missionTexts[id]&&!ta.value)ta.value=state.missionTexts[id];
+  if(state.completedMissions.includes(id)){
+   card.classList.add("done");
+   btn.textContent="✓ Виконано";
+   btn.disabled=true;
+  }else{
+   card.classList.remove("done");
+   btn.textContent="Позначити виконаною";
+   btn.disabled=false;
+  }
+ });
+
+ renderBadges();
+ $("tableBadges").textContent=badgeCount();
+ renderIdeas();
+ $("certBanner").classList.toggle("ready",c>=5||state.points>=150);
+}
+
+function badgeCount(){return document.querySelectorAll(".achievement.unlocked").length}
+const badges=[
+ ["🌱","Перший крок","Виконай першу місію",()=>state.completedMissions.length>=1],
+ ["♻️","Майстер сортування","Заверши гру «Сортувальник»",()=>state.completedGames.includes("sort")],
+ ["🌲","Захисник лісу","Віднови ліс",()=>state.completedLocations.includes("forest")],
+ ["💧","Рятівник річки","Віднови річку",()=>state.completedLocations.includes("river")],
+ ["🐢","Друг океану","Заверши океанічну гру",()=>state.completedGames.includes("ocean")],
+ ["🏆","Екоексперт","Набери 150 балів",()=>state.points>=150]
+];
+function renderBadges(){$("achievements").innerHTML=badges.map(b=>`<div class="achievement ${b[3]()?"unlocked":""}"><span>${b[0]}</span><b>${b[1]}</b><p style="font-size:10px;color:var(--muted)">${b[2]}</p></div>`).join("")}
+function saveName(){
+ const val=$("heroName").value.trim();
+ if(!val){sfx.bad();toast("Введи ім'я персонажа!");return;}
+ state.name=val;
+ if($("homeNameError"))$("homeNameError").textContent="";
+ save();sfx.good();toast("Ім'я персонажа збережено!");
+}
+
+function downloadProjectCard(){
+ const recipient=(state.name||"").trim()||"Скороход Максим";
+ const text=[
+  "ЧЕРНЕТКА КАРТКИ РОЗРОБКИ (ДОДАТОК 2 ДО ПОЛОЖЕННЯ ПРО ОБЛАСНИЙ ЕТАП ЧЕМПІОНАТУ «ЕКОСОФТ»)",
+  "=========================================================================================",
+  "Назва розробки: «ECO QUEST — Екологічна місія: врятуй планету!»",
+  "Прізвище, ім'я авторів: " + recipient,
+  "Навчальний заклад: Маневицький ліцей №2",
+  "Наукові керівники проєкту: Парфенюк Яна Володимирівна",
+  "Резюме про розробку: Автономна навчально-ігрова вебплатформа (HTML5, CSS3, JavaScript, Canvas, Web Audio API, LocalStorage/JSON) з інтерактивною картою з 5 локацій, мініуроками, 12 тестовими запитаннями, 5 мінііграми, екосимулятором та сертифікатом учасника.",
+  "Потреба в технічних пристроях: Комп'ютер або ноутбук (або планшет/смартфон) із сучасним веббраузером; для демонстрації — проектор або інтерактивна панель.",
+  "Мета створення розробки і очікуваний результат: Формування екологічної свідомості та навичок відповідального поводження з відходами й ресурсами через інтерактивну ігрову діяльність. Може використовуватися на уроках інформатики, природничих дисциплін і виховних годинах."
+ ].join("\n");
+ const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="ECO_QUEST_Dodatok_2_chernetka.txt";
+ document.body.appendChild(a);a.click();a.remove();
+ URL.revokeObjectURL(url);
+ sfx.good();toast("Чернетку Картки розробки завантажено!");
+}
+
+function exportProgress(){
+ const payload={app:"ECO_QUEST",version:3,exportedAt:new Date().toISOString(),data:state};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ const safeName=(state.name||"EcoHero").replace(/[^a-zA-Zа-яА-ЯіІїЇєЄґҐ0-9_-]/g,"_");
+ a.href=url;a.download=`ECO_QUEST_progress_${safeName}.json`;
+ document.body.appendChild(a);a.click();a.remove();
+ URL.revokeObjectURL(url);
+ sfx.good();toast("Файл прогресу завантажено!");
+}
+function importProgress(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=function(e){
+  try{
+   const parsed=JSON.parse(e.target.result);
+   const incoming=parsed.data&&typeof parsed.data==="object"?parsed.data:parsed;
+   if(typeof incoming.points!=="number"||!Array.isArray(incoming.completedLocations)){
+    throw new Error("Невірний формат файлу");
+   }
+   state={...defaultState,...incoming};
+   save();sfx.level();
+   toast("Прогрес успішно відновлено з файлу!");
+  }catch(err){
+   sfx.bad();toast("Помилка: некоректний JSON-файл прогресу.");
+  }
+  event.target.value="";
+ };
+ reader.readAsText(file);
+}
+function resetProgress(){
+ if(!confirm("Ти дійсно хочеш скинути весь прогрес, бали, виконані місії та нагороди? Цю дію неможливо скасувати."))return;
+ const keepSound=state.soundOn;
+ state={...defaultState,soundOn:keepSound};
+ localStorage.removeItem("ecoQuestSave");
+ document.querySelectorAll(".mission textarea").forEach(t=>t.value="");
+ save();sfx.click();
+ toast("Прогрес очищено. Можна починати заново!");
+}
+
+function openCertificate(){
+ $("certUserName").textContent=(state.name||"").trim()||"ЕкоГерой";
+ $("certPoints").textContent=state.points;
+ $("certLocations").textContent=completedCount()+" / 5";
+ $("certLevel").textContent=getLevelText();
+ $("certPlanet").textContent=planetPercent()+"%";
+ $("certDate").textContent=new Date().toLocaleDateString("uk-UA");
+ $("certModal").classList.add("open");
+ sfx.level();
+}
+function closeCertificate(){$("certModal").classList.remove("open")}
+$("certModal").addEventListener("click",e=>{if(e.target===$("certModal"))closeCertificate()});
+
+const missionTitles=["Економний день","Без пластику","Екорозвідник","Зелена школа","Друге життя речей","Друг природи"];
+function toggleDemoMode(){
+ state.demoMode=!state.demoMode;
+ save();sfx.good();
+ toast(state.demoMode?"🎓 Демо-режим увімкнено: усі локації доступні":"Демо-режим вимкнено");
+}
+function unlockAllDemo(){
+ state.completedLocations=["forest","river","city","ocean","recycle"];
+ if(state.points<150)state.points=150;
+ save();sfx.level();
+ toast("Усі 5 локацій відкрито та відновлено для демонстрації!");
+}
+function toggleAnswersView(){
+ const box=$("teacherAnswersBox");
+ if(box.style.display==="block"){box.style.display="none";return;}
+ box.style.display="block";
+ box.innerHTML=missionTitles.map((title,i)=>{
+  const ans=(state.missionTexts[i]||"").trim();
+  const done=state.completedMissions.includes(i);
+  return `<div class="teacher-answer-item"><b>${i+1}. ${title}</b> ${done?'<span style="color:var(--lime)">(✓ виконано)</span>':'<span style="color:var(--muted)">(не завершено)</span>'}<div style="margin-top:5px;color:#d6e8db">${ans?escapeHtml(ans):"<i>Відповідь ще не записана.</i>"}</div></div>`;
+ }).join("");
+}
+
+const tips=["Вимикай світло, коли виходиш із кімнати.","Бери із собою багаторазову пляшку для води.","Не залишай сміття на природі — забирай його із собою.","Закривай кран, коли чистиш зуби.","Перш ніж купувати нову річ, подумай, чи можна використати наявну.","Для коротких безпечних маршрутів обирай прогулянку пішки разом із дорослими."];
+function newTip(){$("dailyTip").textContent=tips[Math.floor(Math.random()*tips.length)];sfx.click()}
+
+const locData={
+ forest:{title:"🌲 Загублений ліс",problem:"У лісі залишили сміття, а зеленій галявині потрібна допомога. Віднови природний куточок.",task:"Пройди гру «Рятівник лісу» або виконай сортування відходів.",game:"forest",next:"Після відновлення лісу відкриється річка."},
+ river:{title:"💧 Таємниця брудної річки",problem:"У водоймі опинилися пластикові предмети. Важливо не забруднювати воду та берегти водних мешканців.",task:"Пройди гру «Чиста річка».",game:"river",next:"Після очищення річки відкриється Екомісто."},
+ city:{title:"🏙️ Екомісто майбутнього",problem:"Місту потрібні зелені зони, чистіші способи пересування та відповідальне використання енергії.",task:"Побудуй екологічне місто з доступного бюджету.",game:"city",next:"Після створення екоміста відкриється океан."},
+ ocean:{title:"🐢 Океан без пластику",problem:"Пластикові відходи можуть шкодити морським мешканцям. Допоможи очистити умовну ділянку океану.",task:"Пройди гру «Океан без пластику».",game:"ocean",next:"Після порятунку океану відкриється Місто сортування."},
+ recycle:{title:"♻️ Місто сортування",problem:"Правильне поводження з відходами допомагає зменшити кількість сміття та заощадити ресурси.",task:"Пройди гру «Сортувальник».",game:"sort",next:"Ти завершив усі п'ять локацій!"}
+};
+document.querySelectorAll("[data-loc]").forEach(b=>b.addEventListener("click",()=>openLocation(b.dataset.loc)));
+function openLocation(id){
+ const locs=["forest","river","city","ocean","recycle"];
+ const i=locs.indexOf(id);
+ if(!state.demoMode&&i>0&&!state.completedLocations.includes(locs[i-1])){sfx.bad();toast("Спочатку віднови попередню локацію!");return}
+ sfx.click();
+ let d=locData[id];
+ const isDone=state.completedLocations.includes(id);
+ $("locationDetail").innerHTML=`<div class="tag">${isDone?"Локацію відновлено ✓":"Екологічна місія"}</div><h3>${d.title}</h3><p>${d.problem}</p><p><b>Твоє завдання:</b> ${d.task}</p><button class="btn small" onclick="showPage('games');startGame('${d.game}')">Розпочати місію →</button><p style="font-size:11px">${d.next}</p>`;
+}
+function completeLocation(id,points=25){
+ if(!state.completedLocations.includes(id)){
+  state.completedLocations.push(id);state.points+=points;save();sfx.level();
+  toast("Локацію відновлено! +"+points+" балів");
+ }else toast("Цю локацію вже відновлено!");
+}
+function completeMission(id,btn){
+ let card=btn.closest(".mission"),txt=card.querySelector("textarea").value.trim();
+ if(!txt){sfx.bad();toast("Спочатку запиши свою відповідь!");return}
+ if(state.completedMissions.includes(id)){toast("Цю місію вже виконано");return}
+ state.missionTexts[id]=txt;
+ state.completedMissions.push(id);
+ let pts=[20,20,30,30,20,30][id];
+ state.points+=pts;
+ save();sfx.good();
+ toast("Місію виконано! +"+pts+" балів");
+}
+
+let activeGameCleanup=null;
+function startGame(type){
+ if(!hasEnteredName()){startAdventure("games");return;}
+ if(activeGameCleanup){activeGameCleanup();activeGameCleanup=null;}
+ showPage("games");
+ let stage=$("gameStage");stage.innerHTML="";
+ if(type==="sort")renderSort(stage);
+ if(type==="forest")renderForest(stage);
+ if(type==="river")renderRiver(stage);
+ if(type==="city")renderCity(stage);
+ if(type==="ocean")renderOcean(stage);
+ stage.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function finishGame(type,pts){
+ if(!state.completedGames.includes(type)){
+  state.completedGames.push(type);state.points+=pts;save();sfx.level();
+  toast("Гру завершено! +"+pts+" балів");
+ }else toast("Результат гри вже зараховано раніше!");
+}
+
+const wastePool=[
+ ["🥤","Пляшка","plastic"],
+ ["🧴","Флакон","plastic"],
+ ["🛍️","Пакет","plastic"],
+ ["📰","Папір","paper"],
+ ["📦","Картон","paper"],
+ ["📓","Зошит","paper"],
+ ["🍾","Скляна пляшка","glass"],
+ ["🫙","Скляна банка","glass"],
+ ["🔋","Батарейка","battery"],
+ ["🪫","Акумулятор","battery"]
+];
+
+function renderSort(stage){
+ const targetGoal=10,startTime=45;
+ let activeItems=[],sortedCount=0,pointsEarned=0,combo=0,timeLeft=startTime,selectedUid=null,draggedUid=null,ended=false,nextUid=1;
+ stage.innerHTML=`
+  <div class="card-top">
+   <div>
+    <h3>♻️ Динамічний сортувальник</h3>
+    <p style="margin:0;color:var(--muted);font-size:13px">Перетягни предмет у контейнер або натисни на предмет і контейнер. Швидкі серії дають комбо-бонус!</p>
+   </div>
+   <span class="combo-pill" id="sortCombo">🔥 Комбо x1</span>
+  </div>
+  <div class="mini-stat">
+   <span>Відсортовано: <b id="sortCount">0 / ${targetGoal}</b></span>
+   <span>Очки гри: <b id="sortScore">0</b></span>
+   <span>Час: <b id="sortTimer">${startTime} с</b></span>
+  </div>
+  <div class="sorter-arena"><div class="sorter-stream" id="itemTray"></div></div>
+  <div class="bins">
+   <button class="bin" data-bin="plastic"><span>🟡</span><strong>Пластик</strong><small>Пляшки, пакети</small></button>
+   <button class="bin" data-bin="paper"><span>🔵</span><strong>Папір і картон</strong><small>Коробки, папір</small></button>
+   <button class="bin" data-bin="glass"><span>🟢</span><strong>Скло</strong><small>Пляшки, банки</small></button>
+   <button class="bin" data-bin="battery"><span>🔋</span><strong>Батарейки</strong><small>Небезпечні</small></button>
+  </div>
+  <div id="sortFeedback"></div>
+  <div class="btn-row"><button class="btn small ghost" id="sortRestart">Новий раунд ↻</button></div>
+ `;
+ function spawnItem(avoidCategory){
+  const candidates=avoidCategory?wastePool.filter(w=>w[2]!==avoidCategory):wastePool;
+  const pick=candidates[Math.floor(Math.random()*candidates.length)];
+  activeItems.push({uid:nextUid++,emoji:pick[0],label:pick[1],category:pick[2]});
+ }
+ function ensureWave(){
+  const desiredCount=sortedCount>=6?5:4;
+  while(activeItems.length<desiredCount && !ended){
+   const lastCat=activeItems.length?activeItems[activeItems.length-1].category:null;
+   spawnItem(activeItems.length>=2?lastCat:null);
+  }
+ }
+ function updateHud(){
+  if(!$("sortCount"))return;
+  $("sortCount").textContent=`${sortedCount} / ${targetGoal}`;
+  $("sortScore").textContent=pointsEarned;
+  $("sortTimer").textContent=`${timeLeft} с`;
+  const mult=combo>=5?3:combo>=3?2:1;
+  const pill=$("sortCombo");
+  pill.textContent=`🔥 Комбо x${mult} (серія ${combo})`;
+  pill.classList.toggle("hot",mult>1);
+ }
+ function endRound(win){
+  if(ended)return;ended=true;clearInterval(timerId);clearInterval(driftId);
+  if(win){
+   sfx.level();
+   $("sortFeedback").innerHTML=`<div class="feedback"><b>Чудово! Відсортовано ${sortedCount} предметів (${pointsEarned} очок).</b></div><button class="btn small" onclick="finishGame('sort',25);completeLocation('recycle',25)">Зарахувати результат</button>`;
+  }else{
+   sfx.bad();
+   $("sortFeedback").innerHTML=`<div class="feedback"><b>Час вийшов!</b> Ти відсортував ${sortedCount} із ${targetGoal} предметів.</div>`+(sortedCount>=6?`<button class="btn small" style="margin-top:8px" onclick="finishGame('sort',25);completeLocation('recycle',25)">Зарахувати результат</button>`:"");
+  }
+ }
+ function handleDrop(binType){
+  if(ended)return;
+  const activeId=draggedUid!==null?draggedUid:selectedUid;
+  if(activeId===null){$("sortFeedback").innerHTML='<div class="feedback">Спочатку обери предмет на полі або перетягни його у контейнер.</div>';return;}
+  const idx=activeItems.findIndex(it=>it.uid===activeId);
+  if(idx===-1){selectedUid=null;draggedUid=null;return;}
+  const item=activeItems[idx];
+  if(item.category===binType){
+   combo++;const mult=combo>=5?3:combo>=3?2:1;const gained=10*mult;
+   pointsEarned+=gained;sortedCount++;activeItems.splice(idx,1);selectedUid=null;draggedUid=null;
+   sfx.good();ensureWave();drawItems();updateHud();
+   $("sortFeedback").innerHTML=`<div class="feedback"><b>+${gained} очок!</b> ${item.emoji} ${item.label} відправлено у правильний контейнер.</div>`;
+   if(sortedCount>=targetGoal)endRound(true);
+  }else{
+   combo=0;selectedUid=null;draggedUid=null;sfx.bad();updateHud();
+   $("sortFeedback").innerHTML=`<div class="feedback"><b>Не той контейнер!</b> Серія скинута. Подумай, куди належить «${item.label}».</div>`;
+   drawItems();
+  }
+ }
+ function drawItems(){
+  const tray=$("itemTray");if(!tray)return;
+  tray.innerHTML=activeItems.map(it=>`<button type="button" class="waste ${selectedUid===it.uid?"selected":""}" draggable="true" data-uid="${it.uid}">${it.emoji} ${it.label}</button>`).join("");
+  tray.querySelectorAll("[data-uid]").forEach(btn=>{
+   const uid=Number(btn.dataset.uid);
+   btn.onclick=()=>{if(ended)return;selectedUid=uid;draggedUid=null;sfx.click();drawItems();};
+   btn.ondragstart=e=>{if(ended){e.preventDefault();return;}draggedUid=uid;selectedUid=uid;if(e.dataTransfer)e.dataTransfer.setData("text/plain",String(uid));};
+   btn.ondragend=()=>{draggedUid=null;};
+  });
+ }
+ stage.querySelectorAll("[data-bin]").forEach(bin=>{
+  bin.onclick=()=>handleDrop(bin.dataset.bin);
+  bin.ondragover=e=>{if(ended)return;e.preventDefault();bin.classList.add("drag-over");};
+  bin.ondragleave=()=>bin.classList.remove("drag-over");
+  bin.ondrop=e=>{if(ended)return;e.preventDefault();bin.classList.remove("drag-over");handleDrop(bin.dataset.bin);};
+ });
+ const driftId=setInterval(()=>{
+  if(ended||!$("itemTray"))return;
+  if(activeItems.length>0 && Math.random()<0.45){
+   const replaceIdx=Math.floor(Math.random()*activeItems.length);
+   if(activeItems[replaceIdx].uid!==selectedUid){
+    const oldCat=activeItems[replaceIdx].category;
+    const candidates=wastePool.filter(w=>w[2]!==oldCat);
+    const pick=candidates[Math.floor(Math.random()*candidates.length)];
+    activeItems[replaceIdx]={uid:nextUid++,emoji:pick[0],label:pick[1],category:pick[2]};
+    drawItems();
+   }
+  }
+ },2600);
+ const timerId=setInterval(()=>{if(ended||!$("sortTimer"))return;timeLeft--;updateHud();if(timeLeft<=0)endRound(false);},1000);
+ $("sortRestart").onclick=()=>{clearInterval(timerId);clearInterval(driftId);renderSort(stage);};
+ activeGameCleanup=()=>{clearInterval(timerId);clearInterval(driftId);};
+ ensureWave();drawItems();updateHud();
+}
+
+function renderRiver(stage){
+ let objects=[["🧴","пластик",1],["🐟","рибка",0],["🥤","пластик",1],["🐢","черепаха",0],["🛍️","пакет",1],["🪸","корал",0],["🧃","паковання",1],["🐠","рибка",0]];
+ objects.sort(()=>Math.random()-.5);let score=0;
+ stage.innerHTML=`<h3>💧 Чиста річка</h3><p>Натискай на сміття, щоб прибрати його. Не торкайся водних мешканців. Знайди всі 4 пластикові предмети.</p><div class="mini-stat"><span>Знайдено сміття</span><b id="riverScore">0 / 4</b></div><div class="choice-list" id="riverChoices"></div><div id="riverFeedback"></div>`;
+ function draw(){
+  let el=$("riverChoices");
+  el.innerHTML=objects.map((o,i)=>`<button class="choice water-bob" style="animation-delay:${(i*0.25).toFixed(2)}s;font-size:25px;text-align:center" data-river="${i}" ${o[3]?"disabled":""}>${o[0]}<br><small>${o[1]}</small></button>`).join("");
+  el.querySelectorAll("[data-river]").forEach(b=>b.onclick=()=>{
+   let i=+b.dataset.river,o=objects[i];
+   if(o[2]){
+    o[3]=true;score++;b.disabled=true;b.style.opacity=".25";sfx.good();
+    $("riverScore").textContent=score+" / 4";
+    $("riverFeedback").innerHTML='<div class="feedback">Сміття прибрано! 💧</div>';
+    if(score===4)$("riverFeedback").innerHTML='<div class="feedback">Річку очищено! Усі пластикові предмети знайдено.</div><button class="btn small" onclick="finishGame(&quot;river&quot;,25);completeLocation(&quot;river&quot;,25)">Зарахувати результат</button>';
+   }else{sfx.bad();$("riverFeedback").innerHTML='<div class="feedback">Це мешканець водойми. Його потрібно залишити у природному середовищі.</div>';}
+  });
+ }
+ draw();
+}
+
+function renderOcean(stage){
+ let items=["🐢","🧴","🐠","🛍️","🐙","🥤","🪸","🧃","🐬","🧴","🐟","🛍️"],found=0,plastic=[1,3,5,7,9,11];
+ stage.innerHTML=`<h3>🐢 Океан без пластику</h3><p>Знайди пластикові предмети серед мешканців океану. Натискай лише на сміття.</p><div class="mini-stat"><span>Прибрано предметів</span><b id="oceanScore">0 / 6</b></div><div class="choice-list" id="oceanChoices"></div><div id="oceanFeedback"></div>`;
+ $("oceanChoices").innerHTML=items.map((x,i)=>`<button class="choice water-bob" style="animation-delay:${(i*0.2).toFixed(2)}s;font-size:26px;text-align:center" data-ocean="${i}">${x}</button>`).join("");
+ $("oceanChoices").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  let i=+b.dataset.ocean;
+  if(plastic.includes(i)){
+   b.disabled=true;b.style.opacity=".2";found++;sfx.good();
+   $("oceanScore").textContent=found+" / 6";
+   $("oceanFeedback").innerHTML='<div class="feedback">Пластик прибрано! Молодець!</div>';
+   if(found===6)$("oceanFeedback").innerHTML='<div class="feedback">Океан очищено від усіх пластикових предметів!</div><button class="btn small" onclick="finishGame(&quot;ocean&quot;,25);completeLocation(&quot;ocean&quot;,25)">Зарахувати результат</button>';
+  }else{sfx.bad();$("oceanFeedback").innerHTML='<div class="feedback">Це морський мешканець або природний об’єкт. Не чіпай його!</div>';}
+ });
+}
+
+function renderCity(stage){
+ let options=[["🌳","Дерева",20,2],["☀️","Сонячні панелі",35,3],["🚲","Велодоріжки",25,2],["🚌","Громадський транспорт",30,3],["🏭","Зайве забруднювальне виробництво",40,-3],["🌼","Міський парк",25,3],["💡","Енергоощадне освітлення",20,2]],budget=100,score=0,chosen=[];
+ stage.innerHTML=`<h3>🏙️ Побудуй екомісто</h3><p>У тебе є 100 умовних монет. Обирай об'єкти, щоб зробити місто зеленішим.</p><div class="mini-stat"><span>Залишок бюджету</span><b id="cityBudget">100 монет</b><span>Екопоказник: <b id="cityScore">0</b></span></div><div class="choice-list" id="cityOptions"></div><div id="cityChosen" class="badge-list" style="margin-top:12px"></div><div id="cityFeedback"></div>`;
+ $("cityOptions").innerHTML=options.map((o,i)=>`<button class="choice" data-city="${i}">${o[0]} ${o[1]}<br><small>${o[2]} монет</small></button>`).join("");
+ $("cityOptions").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  let i=+b.dataset.city,o=options[i];
+  if(chosen.includes(i))return;
+  if(budget<o[2]){sfx.bad();$("cityFeedback").textContent="Недостатньо монет. Обери інший об'єкт.";return}
+  budget-=o[2];score+=o[3];chosen.push(i);b.disabled=true;b.style.opacity=".4";
+  o[3]>0?sfx.good():sfx.bad();
+  $("cityBudget").textContent=budget+" монет";$("cityScore").textContent=score;
+  $("cityChosen").innerHTML=chosen.map(j=>`<span class="badge-chip">${options[j][0]} ${options[j][1]}</span>`).join("");
+  if(chosen.length>=3){
+   $("cityFeedback").innerHTML=`<div class="feedback">Твоє місто має екопоказник ${score}. ${score>=7?"Чудовий результат!":"Можна було обрати більше корисних об'єктів."}</div><button class="btn small" onclick="finishGame('city',25);completeLocation('city',25)">Зарахувати результат</button>`;
+  }
+ });
+}
+
+function renderForest(stage){
+ stage.innerHTML=`<h3>🌲 Рятівник лісу</h3><p>Керуй ЕкоБотом (<b>стрілки</b>, <b>WASD</b>, кнопки або <b>свайп по полю</b>). Збери 8 еко-предметів за 45 секунд та уникай димових хмаринок 💨 і колючих кущів 🌵!</p>
+ <div class="mini-stat"><span>Зібрано: <b id="forestScore">0 / 8</b></span><span>Залишилось часу: <b id="forestTimer">45 с</b></span></div>
+ <div class="game-canvas-wrap"><canvas id="forestCanvas" width="640" height="340"></canvas></div>
+ <div class="game-controls"><button class="btn small secondary" id="leftBtn">⬅️</button><button class="btn small secondary" id="upBtn">⬆️</button><button class="btn small secondary" id="downBtn">⬇️</button><button class="btn small secondary" id="rightBtn">➡️</button><button class="btn small" id="forestRestart">Почати знову</button></div>
+ <div id="forestFeedback"></div>`;
+ let c=$("forestCanvas"),ctx=c.getContext("2d");
+ let player={x:45,y:165},items=[],hazards=[],score=0,timeLeft=45,gameOver=false,touchStart=null;
+ function reset(){
+  player={x:45,y:165};score=0;timeLeft=45;gameOver=false;
+  $("forestFeedback").innerHTML="";$("forestTimer").textContent="45 с";
+  items=Array.from({length:8},()=>({x:100+Math.random()*500,y:65+Math.random()*220,got:false,emoji:Math.random()>.45?"🧴":"🍃"}));
+  hazards=[{x:220,y:95,vx:1.8,vy:1.2,emoji:"💨"},{x:410,y:230,vx:-1.6,vy:-1.4,emoji:"💨"},{x:310,y:165,vx:0,vy:0,emoji:"🌵"}];
+  draw();
+ }
+ function draw(){
+  ctx.clearRect(0,0,640,340);ctx.fillStyle="#b9e49a";ctx.fillRect(0,0,640,340);
+  for(let i=0;i<9;i++){ctx.font="30px sans-serif";ctx.fillText("🌳",i*80+5,35+(i%2)*15);ctx.fillText("🌿",i*80+35,325)}
+  ctx.fillStyle="#d4efb8";ctx.fillRect(0,55,640,225);
+  items.forEach(o=>{if(!o.got){ctx.font="25px sans-serif";ctx.fillText(o.emoji,o.x,o.y)}});
+  hazards.forEach(h=>{ctx.font="26px sans-serif";ctx.fillText(h.emoji,h.x,h.y)});
+  ctx.font="34px sans-serif";ctx.fillText("🤖",player.x,player.y);
+  $("forestScore").textContent=score+" / 8";
+ }
+ function move(dx,dy){
+  if(gameOver)return;
+  player.x=Math.max(5,Math.min(600,player.x+dx));player.y=Math.max(70,Math.min(272,player.y+dy));
+  items.forEach(o=>{
+   if(!o.got&&Math.hypot(player.x-o.x,player.y-o.y)<32){
+    o.got=true;score++;sfx.good();
+    if(score===8){
+     gameOver=true;
+     $("forestFeedback").innerHTML='<div class="feedback">Галявину очищено за '+(45-timeLeft)+' с! Ти зібрав усі предмети.</div><button class="btn small" onclick="finishGame(&quot;forest&quot;,25);completeLocation(&quot;forest&quot;,25)">Зарахувати результат</button>';
+    }
+   }
+  });
+  checkHazardHit();draw();
+ }
+ function checkHazardHit(){
+  if(gameOver)return;
+  for(const h of hazards){
+   if(Math.hypot(player.x-h.x,player.y-h.y)<26){
+    sfx.bad();player.x=45;player.y=165;
+    $("forestFeedback").innerHTML='<div class="feedback">Обережно! ЕкоБот натрапив на перешкоду й повернувся на старт галявини.</div>';
+    break;
+   }
+  }
+ }
+ const loopId=setInterval(()=>{
+  if(gameOver||!$("forestCanvas"))return;
+  hazards.forEach(h=>{h.x+=h.vx;h.y+=h.vy;if(h.x<90||h.x>595)h.vx*=-1;if(h.y<75||h.y>270)h.vy*=-1;});
+  checkHazardHit();draw();
+ },50);
+ const timerId=setInterval(()=>{
+  if(gameOver||!$("forestCanvas"))return;
+  timeLeft--;$("forestTimer").textContent=timeLeft+" с";
+  if(timeLeft<=0){gameOver=true;sfx.bad();$("forestFeedback").innerHTML='<div class="feedback">Час вийшов! Спробуй ще раз.</div>';}
+ },1000);
+ const keyHandler=e=>{
+  if(!$("page-games").classList.contains("active")||!$("forestCanvas"))return;
+  const k=e.key.toLowerCase();
+  const map={arrowleft:[-16,0],a:[-16,0],ф:[-16,0],arrowright:[16,0],d:[16,0],в:[16,0],arrowup:[0,-16],w:[0,-16],ц:[0,-16],arrowdown:[0,16],s:[0,16],і:[0,16],ы:[0,16]};
+  if(map[k]){e.preventDefault();move(...map[k]);}
+ };
+ document.addEventListener("keydown",keyHandler);
+ c.addEventListener("touchstart",e=>{if(e.touches[0])touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+ c.addEventListener("touchend",e=>{
+  if(!touchStart||!e.changedTouches[0])return;
+  const dx=e.changedTouches[0].clientX-touchStart.x,dy=e.changedTouches[0].clientY-touchStart.y;
+  if(Math.max(Math.abs(dx),Math.abs(dy))>18){if(Math.abs(dx)>Math.abs(dy))move(dx>0?24:-24,0);else move(0,dy>0?24:-24);}
+  touchStart=null;
+ },{passive:true});
+ [["leftBtn",-18,0],["rightBtn",18,0],["upBtn",0,-18],["downBtn",0,18]].forEach(([id,x,y])=>$(id).onclick=()=>move(x,y));
+ $("forestRestart").onclick=reset;
+ activeGameCleanup=()=>{clearInterval(loopId);clearInterval(timerId);document.removeEventListener("keydown",keyHandler);};
+ reset();
+}
+
+function calcLab(){
+ $("waterSaved").textContent=(+$("waterMinutes").value*6)+" л";
+ let people=Math.max(0,+$("people").value||0),w=Math.max(0,+$("wastePerPerson").value||0);
+ $("wasteTotal").textContent=(people*w).toFixed(1)+" кг";
+ let checks=[...$("energyChoices").querySelectorAll("input")];
+ $("energyScore").textContent=checks.filter((c,i)=>c.checked&&i!==2).length+" / 3";
+ let v=+$("treeCare").value;$("treeProgress").style.width=v+"%";
+ $("treeEmoji").textContent=v<25?"🌱":v<55?"🌿":v<85?"🪴":"🌳";
+ $("treeText").textContent=v<25?"Деревцю потрібна увага.":v<55?"З'являються нові листочки.":v<85?"Рослина добре розвивається за умов моделі.":"Чудово! Віртуальне дерево виросло.";
+}
+["waterMinutes","people","wastePerPerson","treeCare"].forEach(id=>$(id).addEventListener("input",calcLab));
+$("energyChoices").addEventListener("change",calcLab);
+
+const quiz=[
+ ["Що найкраще зробити з багаторазовою пляшкою?",["Використовувати її повторно","Щодня купувати нову пластикову","Залишити в лісі"],0,"Повторне використання зменшує обсяг пластикових відходів і економить ресурси на виробництво нової тари."],
+ ["Що слід зробити, виходячи з кімнати?",["Залишити все ввімкненим","Вимкнути непотрібне світло","Відкрити воду"],1,"Вимкнення освітлення у порожній кімнаті зменшує витрати електроенергії."],
+ ["Що допомагає зменшити кількість відходів?",["Купувати зайві речі","Викидати придатні речі","Повторно використовувати та ремонтувати речі"],2,"Принцип повторного використання (Reuse) дозволяє продовжити життя речей і не створювати зайвого сміття."],
+ ["Як поводитися біля водойми?",["Не залишати сміття на березі й у воді","Мити фарби у річці","Кидати пластик у воду"],0,"Пластик та хімічні речовини забруднюють воду і шкодять рибам та іншим мешканцям водойм."],
+ ["Що є відновлюваним джерелом енергії?",["Сонячне випромінювання","Одноразова батарейка","Спалювання пластику"],0,"Сонце, вітер і вода природно відновлюються та не виснажуються під час використання."],
+ ["Чому ліси називають «легенями планети»?",["Вони поглинають вуглекислий газ і виділяють кисень","Вони виробляють пластик","Вони нагрівають атмосферу"],0,"Під час фотосинтезу дерева поглинають CO₂ та виділяють кисень, необхідний для дихання живих організмів."],
+ ["Куди потрібно здавати використані батарейки?",["У спеціальні пункти збору небезпечних відходів","У звичайне відро для сміття","У контейнер для паперу"],0,"Батарейки містять важкі метали й токсичні речовини, тому потребують спеціальної утилізації."],
+ ["Яка торбинка є найбільш екологічною для щоденних покупок?",["Багаторазова тканинна торбинка","Тонкий одноразовий пакет щоразу","Кілька пластикових пакетів"],0,"Одна багаторазова сумка здатна замінити сотні одноразових пластикових пакетів за рік."],
+ ["Як заощадити воду під час чищення зубів?",["Закривати кран, поки чистиш зуби","Тримати кран відкритим на повну потужність","Вмикати гарячу й холодну воду одночасно"],0,"За 2 хвилини з відкритого крана може витекти до 12 літрів чистої води."],
+ ["Що означає знак із трьох стрілок, утворених у трикутник (♻️)?",["Можливість переробки матеріалу","Заборону на використання","Небезпечний вибуховий предмет"],0,"Цей міжнародний символ позначає матеріали, придатні для вторинної переробки."],
+ ["Який вид транспорту не забруднює повітря вихлопними газами?",["Велосипед або піша прогулянка","Старий автомобіль без фільтрів","Спалювання палива на місці"],0,"Ходьба та їзда на велосипеді не створюють викидів парникових газів і корисні для здоров'я."],
+ ["Що варто зробити з макулатурою (старими зошитами та картоном)?",["Зібрати та здати на переробку","Спалити на подвір'ї","Викинути у водойму"],0,"Переробка 1 тонни макулатури допомагає зберегти десятки дерев і зменшити витрати води й енергії."]
+];
+let quizIndex=0,quizAnswered=false;
+function renderQuiz(){
+ let q=quiz[quizIndex];
+ $("quizCounter").textContent=`Запитання ${quizIndex+1} із ${quiz.length}`;
+ $("quizCorrectCount").textContent=state.quizCorrect||0;
+ $("quizQuestion").textContent=(quizIndex+1)+". "+q[0];
+ $("quizChoices").innerHTML=q[1].map((a,i)=>`<button class="choice" data-answer="${i}">${a}</button>`).join("");
+ $("quizFeedback").innerHTML="";
+ quizAnswered=false;
+ $("quizChoices").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  if(quizAnswered)return;quizAnswered=true;
+  const chosenIdx=+b.dataset.answer;const ok=chosenIdx===q[2];
+  $("quizChoices").querySelectorAll("button").forEach((btn,idx)=>{
+   if(idx===q[2])btn.classList.add("correct-choice");
+   else if(idx===chosenIdx)btn.classList.add("wrong-choice");
+  });
+  $("quizFeedback").innerHTML=`<div class="feedback"><b>${ok?"Правильно! +5 балів 🌟":"Не зовсім правильно."}</b><br>${q[3]}</div>`;
+  if(ok){state.quizCorrect=(state.quizCorrect||0)+1;sfx.good();addPoints(5,"Правильна відповідь! +5 балів");}
+  else sfx.bad();
+ });
+}
+$("nextQuiz").onclick=()=>{quizIndex=(quizIndex+1)%quiz.length;sfx.click();renderQuiz()};
+$("randomQuiz").onclick=()=>{let next=Math.floor(Math.random()*quiz.length);if(next===quizIndex)next=(quizIndex+1)%quiz.length;quizIndex=next;sfx.click();renderQuiz()};
+
+document.querySelectorAll(".lesson").forEach(card=>{
+ card.querySelector("button").onclick=()=>{sfx.click();card.classList.toggle("open")};
+ card.addEventListener("click",e=>{if(e.target.tagName==="BUTTON")return;sfx.click();card.classList.toggle("open")});
+});
+function rotateIdea(){let ideas=["Організуй у класі збір паперу за погодженням із дорослими.","Підготуй пам'ятку про економію води.","Запропонуй висадити рослини, які підходять для місцевих умов.","Проведи мінікампанію «Багаторазова торбинка замість одноразового пакета».","Створи куточок повторного використання навчальних матеріалів."];let i=Math.floor(Math.random()*ideas.length);$("weeklyIdea").textContent=ideas[i];sfx.click()}
+function addIdea(){let t=$("ideaTitle").value.trim(),d=$("ideaDescription").value.trim();if(!t||!d){sfx.bad();toast("Заповни назву й опис ідеї");return}state.ideas.push({title:t,description:d});save();sfx.good();$("ideaTitle").value="";$("ideaDescription").value="";toast("Екоідею збережено!")}
+function renderIdeas(){$("ideasList").innerHTML=state.ideas.length?state.ideas.map(i=>`<div class="challenge"><span>🌱</span><div><b>${escapeHtml(i.title)}</b><p>${escapeHtml(i.description)}</p></div></div>`).join(""):"<p style='color:var(--muted)'>Тут з'являться твої ініціативи.</p>"}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+calcLab();renderQuiz();updateUI();
+</script>
+</body>
+</html>
